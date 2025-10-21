@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Name=Gestion Scolaire
+Comment=Application de gestion scolaire
+Exec=/home/demba/dev/folder_python/project_gestion_scolaire/dist/GestionScolaire
+Icon=/home/demba/dev/folder_python/project_gestion_scolaire/assets/icons/school.png
+Terminal=false
+Type=Application
+Categories=Application;Education;

@@ -1,0 +1,213 @@
+2025-10-16 16:40:50,076 - gestion_scolaire - INFO - Démarrage de l'application de Gestion Scolaire
+2025-10-16 16:40:50,077 - gestion_scolaire - ERROR - Dépendances manquantes: pillow
+2025-10-16 16:44:36,385 - gestion_scolaire - INFO - Démarrage de l'application de Gestion Scolaire
+2025-10-16 16:44:36,385 - gestion_scolaire - WARNING - Dépendances optionnelles manquantes: pillow. Certaines fonctionnalités peuvent être limitées.
+2025-10-16 16:44:36,385 - gestion_scolaire - INFO - Initialisation de la base de données...
+2025-10-16 16:44:36,385 - gestion_scolaire - INFO - Création d'une nouvelle base de données...
+2025-10-16 16:44:36,401 - gestion_scolaire - INFO - Exécution du script de création de la base de données...
+2025-10-16 16:44:36,448 - gestion_scolaire - INFO - Base de données initialisée avec succès.
+2025-10-16 16:44:36,665 - gestion_scolaire - INFO - Lancement de l'interface utilisateur...
+2025-10-16 16:44:36,720 - gestion_scolaire - CRITICAL - Erreur fatale: image "pyimage4" doesn't exist
+2025-10-16 16:44:36,721 - gestion_scolaire - CRITICAL - Traceback (most recent call last):
+  File "/home/demba/dev/folder_python/project_gestion_scolaire/main.py", line 167, in main
+    app = MainView()
+          ^^^^^^^^^^
+  File "/home/demba/dev/folder_python/project_gestion_scolaire/views/main_view.py", line 22, in __init__
+    self.sidebar = create_sidebar(self, self.show_frame)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/demba/dev/folder_python/project_gestion_scolaire/views/navigation.py", line 89, in create_sidebar
+    button = ttk.Button(nav_frame, **button_args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/tkinter/ttk.py", line 582, in __init__
+    Widget.__init__(self, master, "ttk::button", kw)
+  File "/usr/lib/python3.12/tkinter/ttk.py", line 527, in __init__
+    tkinter.Widget.__init__(self, master, widgetname, kw=kw)
+  File "/usr/lib/python3.12/tkinter/__init__.py", line 2648, in __init__
+    self.tk.call(
+_tkinter.TclError: image "pyimage4" doesn't exist
+
+2025-10-16 16:45:05,376 - gestion_scolaire - INFO - Démarrage de l'application de Gestion Scolaire
+2025-10-16 16:45:05,376 - gestion_scolaire - WARNING - Dépendances optionnelles manquantes: pillow. Certaines fonctionnalités peuvent être limitées.
+2025-10-16 16:45:05,376 - gestion_scolaire - INFO - Initialisation de la base de données...
+2025-10-16 16:45:05,376 - gestion_scolaire - INFO - Création d'une nouvelle base de données...
+2025-10-16 16:45:05,396 - gestion_scolaire - INFO - Exécution du script de création de la base de données...
+2025-10-16 16:45:05,453 - gestion_scolaire - INFO - Base de données initialisée avec succès.
+2025-10-16 16:45:05,721 - gestion_scolaire - INFO - Lancement de l'interface utilisateur...
+2025-10-16 16:45:05,771 - gestion_scolaire - CRITICAL - Erreur fatale: image "pyimage4" doesn't exist
+2025-10-16 16:45:05,772 - gestion_scolaire - CRITICAL - Traceback (most recent call last):
+  File "/home/demba/dev/folder_python/project_gestion_scolaire/main.py", line 167, in main
+    app = MainView()
+          ^^^^^^^^^^
+  File "/home/demba/dev/folder_python/project_gestion_scolaire/views/main_view.py", line 22, in __init__
+    self.sidebar = create_sidebar(self, self.show_frame)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/demba/dev/folder_python/project_gestion_scolaire/views/navigation.py", line 89, in create_sidebar
+    button = ttk.Button(nav_frame, **button_args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/tkinter/ttk.py", line 582, in __init__
+    Widget.__init__(self, master, "ttk::button", kw)
+  File "/usr/lib/python3.12/tkinter/ttk.py", line 527, in __init__
+    tkinter.Widget.__init__(self, master, widgetname, kw=kw)
+  File "/usr/lib/python3.12/tkinter/__init__.py", line 2648, in __init__
+    self.tk.call(
+_tkinter.TclError: image "pyimage4" doesn't exist
+
+2025-10-16 16:47:27,766 - gestion_scolaire - INFO - Démarrage de l'application de Gestion Scolaire
+2025-10-16 16:47:27,766 - gestion_scolaire - WARNING - Dépendances optionnelles manquantes: pillow. Certaines fonctionnalités peuvent être limitées.
+2025-10-16 16:47:27,766 - gestion_scolaire - INFO - Initialisation de la base de données...
+2025-10-16 16:47:27,767 - gestion_scolaire - INFO - Création d'une nouvelle base de données...
+2025-10-16 16:47:27,780 - gestion_scolaire - INFO - Exécution du script de création de la base de données...
+2025-10-16 16:47:27,824 - gestion_scolaire - INFO - Base de données initialisée avec succès.
+2025-10-16 16:47:28,034 - gestion_scolaire - INFO - Lancement de l'interface utilisateur...
+2025-10-16 16:47:28,087 - gestion_scolaire - CRITICAL - Erreur fatale: image "pyimage4" doesn't exist
+2025-10-16 16:47:28,088 - gestion_scolaire - CRITICAL - Traceback (most recent call last):
+  File "/home/demba/dev/folder_python/project_gestion_scolaire/main.py", line 167, in main
+    app = MainView()
+          ^^^^^^^^^^
+  File "/home/demba/dev/folder_python/project_gestion_scolaire/views/main_view.py", line 22, in __init__
+    self.sidebar = create_sidebar(self, self.show_frame)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/demba/dev/folder_python/project_gestion_scolaire/views/navigation.py", line 89, in create_sidebar
+    button = ttk.Button(nav_frame, **button_args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/tkinter/ttk.py", line 582, in __init__
+    Widget.__init__(self, master, "ttk::button", kw)
+  File "/usr/lib/python3.12/tkinter/ttk.py", line 527, in __init__
+    tkinter.Widget.__init__(self, master, widgetname, kw=kw)
+  File "/usr/lib/python3.12/tkinter/__init__.py", line 2648, in __init__
+    self.tk.call(
+_tkinter.TclError: image "pyimage4" doesn't exist
+
+2025-10-16 16:47:49,047 - gestion_scolaire - INFO - Démarrage de l'application de Gestion Scolaire
+2025-10-16 16:47:49,048 - gestion_scolaire - WARNING - Dépendances optionnelles manquantes: pillow. Certaines fonctionnalités peuvent être limitées.
+2025-10-16 16:47:49,048 - gestion_scolaire - INFO - Initialisation de la base de données...
+2025-10-16 16:47:49,048 - gestion_scolaire - INFO - Création d'une nouvelle base de données...
+2025-10-16 16:47:49,065 - gestion_scolaire - INFO - Exécution du script de création de la base de données...
+2025-10-16 16:47:49,111 - gestion_scolaire - INFO - Base de données initialisée avec succès.
+2025-10-16 16:47:49,332 - gestion_scolaire - INFO - Lancement de l'interface utilisateur...
+2025-10-16 16:47:49,383 - gestion_scolaire - CRITICAL - Erreur fatale: image "pyimage4" doesn't exist
+2025-10-16 16:47:49,384 - gestion_scolaire - CRITICAL - Traceback (most recent call last):
+  File "/home/demba/dev/folder_python/project_gestion_scolaire/main.py", line 167, in main
+    app = MainView()
+          ^^^^^^^^^^
+  File "/home/demba/dev/folder_python/project_gestion_scolaire/views/main_view.py", line 22, in __init__
+    self.sidebar = create_sidebar(self, self.show_frame)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/demba/dev/folder_python/project_gestion_scolaire/views/navigation.py", line 89, in create_sidebar
+    button = ttk.Button(nav_frame, **button_args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/tkinter/ttk.py", line 582, in __init__
+    Widget.__init__(self, master, "ttk::button", kw)
+  File "/usr/lib/python3.12/tkinter/ttk.py", line 527, in __init__
+    tkinter.Widget.__init__(self, master, widgetname, kw=kw)
+  File "/usr/lib/python3.12/tkinter/__init__.py", line 2648, in __init__
+    self.tk.call(
+_tkinter.TclError: image "pyimage4" doesn't exist
+
+2025-10-16 16:52:15,822 - gestion_scolaire - INFO - Démarrage de l'application de Gestion Scolaire
+2025-10-16 16:52:15,823 - gestion_scolaire - WARNING - Dépendances optionnelles manquantes: pillow. Certaines fonctionnalités peuvent être limitées.
+2025-10-16 16:52:15,823 - gestion_scolaire - INFO - Initialisation de la base de données...
+2025-10-16 16:52:15,823 - gestion_scolaire - INFO - Création d'une nouvelle base de données...
+2025-10-16 16:52:15,841 - gestion_scolaire - INFO - Exécution du script de création de la base de données...
+2025-10-16 16:52:15,883 - gestion_scolaire - INFO - Base de données initialisée avec succès.
+2025-10-16 16:52:16,096 - gestion_scolaire - INFO - Lancement de l'interface utilisateur...
+2025-10-16 16:52:16,140 - gestion_scolaire - CRITICAL - Erreur fatale: image "pyimage6" doesn't exist
+2025-10-16 16:52:16,145 - gestion_scolaire - CRITICAL - Traceback (most recent call last):
+  File "/home/demba/dev/folder_python/project_gestion_scolaire/main.py", line 167, in main
+    app = MainView()
+          ^^^^^^^^^^
+  File "/home/demba/dev/folder_python/project_gestion_scolaire/views/main_view.py", line 22, in __init__
+    self.sidebar = create_sidebar(self, self.show_frame)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/demba/dev/folder_python/project_gestion_scolaire/views/navigation.py", line 93, in create_sidebar
+    button = ttk.Button(nav_frame, **button_args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/tkinter/ttk.py", line 582, in __init__
+    Widget.__init__(self, master, "ttk::button", kw)
+  File "/usr/lib/python3.12/tkinter/ttk.py", line 527, in __init__
+    tkinter.Widget.__init__(self, master, widgetname, kw=kw)
+  File "/usr/lib/python3.12/tkinter/__init__.py", line 2648, in __init__
+    self.tk.call(
+_tkinter.TclError: image "pyimage6" doesn't exist
+
+2025-10-16 16:55:21,280 - gestion_scolaire - INFO - Démarrage de l'application de Gestion Scolaire
+2025-10-16 16:55:21,281 - gestion_scolaire - WARNING - Dépendances optionnelles manquantes: pillow. Certaines fonctionnalités peuvent être limitées.
+2025-10-16 16:55:21,281 - gestion_scolaire - INFO - Initialisation de la base de données...
+2025-10-16 16:55:21,282 - gestion_scolaire - INFO - Création d'une nouvelle base de données...
+2025-10-16 16:55:21,302 - gestion_scolaire - INFO - Exécution du script de création de la base de données...
+2025-10-16 16:55:21,354 - gestion_scolaire - INFO - Base de données initialisée avec succès.
+2025-10-16 16:55:21,577 - gestion_scolaire - INFO - Lancement de l'interface utilisateur...
+2025-10-16 16:55:21,652 - gestion_scolaire - CRITICAL - Erreur fatale: image "pyimage4" doesn't exist
+2025-10-16 16:55:21,653 - gestion_scolaire - CRITICAL - Traceback (most recent call last):
+  File "/home/demba/dev/folder_python/project_gestion_scolaire/main.py", line 167, in main
+    app = MainView()
+          ^^^^^^^^^^
+  File "/home/demba/dev/folder_python/project_gestion_scolaire/views/main_view.py", line 22, in __init__
+    self.sidebar = create_sidebar(self, self.show_frame)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/demba/dev/folder_python/project_gestion_scolaire/views/navigation.py", line 102, in create_sidebar
+    button = ttk.Button(nav_frame, **button_args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/tkinter/ttk.py", line 582, in __init__
+    Widget.__init__(self, master, "ttk::button", kw)
+  File "/usr/lib/python3.12/tkinter/ttk.py", line 527, in __init__
+    tkinter.Widget.__init__(self, master, widgetname, kw=kw)
+  File "/usr/lib/python3.12/tkinter/__init__.py", line 2648, in __init__
+    self.tk.call(
+_tkinter.TclError: image "pyimage4" doesn't exist
+
+2025-10-16 16:58:37,165 - gestion_scolaire - INFO - Démarrage de l'application de Gestion Scolaire
+2025-10-16 16:58:37,166 - gestion_scolaire - WARNING - Dépendances optionnelles manquantes: pillow. Certaines fonctionnalités peuvent être limitées.
+2025-10-16 16:58:37,166 - gestion_scolaire - INFO - Initialisation de la base de données...
+2025-10-16 16:58:37,167 - gestion_scolaire - INFO - Création d'une nouvelle base de données...
+2025-10-16 16:58:37,543 - gestion_scolaire - INFO - Exécution du script de création de la base de données...
+2025-10-16 16:58:37,597 - gestion_scolaire - INFO - Base de données initialisée avec succès.
+2025-10-16 16:58:37,864 - gestion_scolaire - INFO - Lancement de l'interface utilisateur...
+2025-10-16 16:58:37,973 - gestion_scolaire - CRITICAL - Erreur fatale: image "pyimage4" doesn't exist
+2025-10-16 16:58:37,975 - gestion_scolaire - CRITICAL - Traceback (most recent call last):
+  File "/home/demba/dev/folder_python/project_gestion_scolaire/main.py", line 167, in main
+    app = MainView()
+          ^^^^^^^^^^
+  File "/home/demba/dev/folder_python/project_gestion_scolaire/views/main_view.py", line 22, in __init__
+    self.sidebar = create_sidebar(self, self.show_frame)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/demba/dev/folder_python/project_gestion_scolaire/views/navigation.py", line 102, in create_sidebar
+    button = ttk.Button(nav_frame, **button_args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/tkinter/ttk.py", line 582, in __init__
+    Widget.__init__(self, master, "ttk::button", kw)
+  File "/usr/lib/python3.12/tkinter/ttk.py", line 527, in __init__
+    tkinter.Widget.__init__(self, master, widgetname, kw=kw)
+  File "/usr/lib/python3.12/tkinter/__init__.py", line 2648, in __init__
+    self.tk.call(
+_tkinter.TclError: image "pyimage4" doesn't exist
+
+2025-10-16 17:02:38,480 - gestion_scolaire - INFO - Démarrage de l'application de Gestion Scolaire
+2025-10-16 17:02:38,481 - gestion_scolaire - WARNING - Dépendances optionnelles manquantes: pillow. Certaines fonctionnalités peuvent être limitées.
+2025-10-16 17:02:38,482 - gestion_scolaire - INFO - Initialisation de la base de données...
+2025-10-16 17:02:38,482 - gestion_scolaire - INFO - Création d'une nouvelle base de données...
+2025-10-16 17:02:38,613 - gestion_scolaire - INFO - Exécution du script de création de la base de données...
+2025-10-16 17:02:38,667 - gestion_scolaire - INFO - Base de données initialisée avec succès.
+2025-10-16 17:02:38,947 - gestion_scolaire - INFO - Lancement de l'interface utilisateur...
+2025-10-16 17:02:39,003 - gestion_scolaire - CRITICAL - Erreur fatale: image "pyimage4" doesn't exist
+2025-10-16 17:02:39,005 - gestion_scolaire - CRITICAL - Traceback (most recent call last):
+  File "/home/demba/dev/folder_python/project_gestion_scolaire/main.py", line 167, in main
+    app = MainView()
+          ^^^^^^^^^^
+  File "/home/demba/dev/folder_python/project_gestion_scolaire/views/main_view.py", line 22, in __init__
+    self.sidebar = create_sidebar(self, self.show_frame)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/demba/dev/folder_python/project_gestion_scolaire/views/navigation.py", line 102, in create_sidebar
+    button = ttk.Button(nav_frame, **button_args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/tkinter/ttk.py", line 582, in __init__
+    Widget.__init__(self, master, "ttk::button", kw)
+  File "/usr/lib/python3.12/tkinter/ttk.py", line 527, in __init__
+    tkinter.Widget.__init__(self, master, widgetname, kw=kw)
+  File "/usr/lib/python3.12/tkinter/__init__.py", line 2648, in __init__
+    self.tk.call(
+_tkinter.TclError: image "pyimage4" doesn't exist
+
+2025-10-16 17:02:51,220 - gestion_scolaire - ERROR - Impossible d'afficher la messagebox car l'application a déjà été détruite.
+2025-10-16 17:03:51,497 - gestion_scolaire - INFO - Démarrage de l'application de Gestion Scolaire
+2025-10-16 17:03:51,497 - gestion_scolaire - ERROR - Dépendances manquantes: pillow
