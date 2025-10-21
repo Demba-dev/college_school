@@ -38,16 +38,17 @@ class UpdateFamilleFrame(BaseFrame):
         self.create_widgets()
 
     def create_widgets(self):
-        self.columnconfigure(0, weight=1)
-        self.rowconfigure(1, weight=1)
+        # Conteneur principal qui utilisera pack
+        container = ttk.Frame(self)
+        container.pack(fill=tk.BOTH, expand=True)
 
         # Titre
-        title_label = ttk.Label(self, text="Mise à Jour Famille", style='Header.TLabel')
-        title_label.grid(row=0, column=0, sticky="w", padx=20, pady=(20, 10))
+        title_label = ttk.Label(container, text="Mise à Jour Famille", style='Header.TLabel')
+        title_label.pack(side=tk.TOP, anchor="w", padx=20, pady=(20, 10))
 
-        # Frame principal
-        main_frame = ttk.Frame(self, padding="20")
-        main_frame.grid(row=1, column=0, sticky="nsew", padx=20, pady=10)
+        # Frame pour le formulaire principal
+        main_frame = ttk.Frame(container, padding="20")
+        main_frame.pack(side=tk.TOP, fill=tk.X, padx=20, pady=10)
         main_frame.columnconfigure(1, weight=1)
 
         # Sélection de la famille
@@ -79,9 +80,9 @@ class UpdateFamilleFrame(BaseFrame):
         update_button = ttk.Button(main_frame, text="Mettre à jour", command=self.update_famille, style='Action.TButton')
         update_button.grid(row=len(form_fields) + 1, column=1, sticky="e", pady=20)
 
-        # Sous-formulaire pour les élèves
-        eleves_frame = ttk.LabelFrame(self, text="Élèves de la famille", padding="10")
-        eleves_frame.grid(row=2, column=0, sticky="nsew", padx=20, pady=10)
+        # Frame pour la liste des élèves
+        eleves_frame = ttk.LabelFrame(container, text="Élèves de la famille", padding="10")
+        eleves_frame.pack(side=tk.TOP, fill=tk.BOTH, expand=True, padx=20, pady=10)
         eleves_frame.columnconfigure(0, weight=1)
         eleves_frame.rowconfigure(0, weight=1)
 

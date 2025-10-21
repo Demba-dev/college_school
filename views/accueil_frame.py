@@ -1,17 +1,9 @@
-# views/accueil_frame.py
 import tkinter as tk
 from tkinter import ttk
 from .base_frame import BaseFrame
 
-# Import des frames pour la navigation
-from views.famille_frame import FamilleFrame
-from views.enseignant_frame import EnseignantFrame
-from views.eleve_frame import EleveFrame
-from views.classe_frame import ClasseFrame
-from views.matiere_frame import MatiereFrame
-from views.note_frame import NoteFrame
-from views.ville_frame import VilleFrame
-from views.bulletin_frame import BulletinFrame
+# SUPPRIMEZ tous les imports de frames ici
+# NE PAS importer les frames directement
 
 class AccueilFrame(BaseFrame):
     def __init__(self, parent, app):
@@ -19,140 +11,159 @@ class AccueilFrame(BaseFrame):
         super().__init__(parent, app)
         
     def setup_ui(self):
-        """Configure l'interface utilisateur de la page d'accueil."""
-        style = ttk.Style()
-
-        # Palette de couleurs améliorée
-        self.background_color = "#F0F0F0"  # Gris très clair pour le fond
-        self.card_color = "#FFFFFF"       # Blanc pour les cartes
-        self.text_color = "#333333"       # Gris foncé pour le texte
-        self.primary_color = "#6c757d"    # Gris moyen pour les accents
-        self.hover_color = "#5a6268"      # Gris plus foncé pour le survol
-
-        # Configuration des styles
-        style.configure('Accueil.TFrame', background=self.background_color)
-        
-        style.configure('AccueilTitle.TLabel', 
-                        font=('Helvetica', 24, 'bold'), 
-                        foreground=self.text_color, 
-                        background=self.background_color)
-                        
-        style.configure('AccueilDesc.TLabel', 
-                        font=('Helvetica', 14), 
-                        foreground=self.primary_color, 
-                        background=self.background_color)
-
-        # Style pour les cartes des modules
-        style.configure('ModuleCard.TFrame', 
-                        background=self.card_color, 
-                        relief='solid', 
-                        borderwidth=1,
-                        bordercolor="#E0E0E0")
-
-        # Style pour les boutons de module
-        style.configure('Module.TButton', 
-                        font=('Helvetica', 12, 'bold'),
-                        background=self.primary_color,
-                        foreground='white',
-                        borderwidth=0,
-                        focuscolor=self.primary_color,
-                        focusthickness=0)
-        style.map('Module.TButton',
-                  background=[('active', self.hover_color)],
-                  relief=[('pressed', 'sunken')])
-
-        # Style pour les descriptions de modules
-        style.configure('ModuleDesc.TLabel', 
-                        font=('Helvetica', 10),
-                        foreground=self.text_color,
-                        background=self.card_color)
-        
-        self.configure(style='Accueil.TFrame')
+        """Configure l'interface de la page d'accueil."""
         self.create_widgets()
 
     def load_data(self):
-        """Implémentation de la méthode abstraite de BaseFrame."""
-        # Pas de données à charger pour la page d'accueil
+        """Implémentation de la méthode abstraite"""
         pass
         
     def create_widgets(self):
-        """Crée les widgets pour la page d'accueil avec des boutons pour chaque module."""
-        # Titre de la page d'accueil
+        """Crée les widgets de la page d'accueil."""
+        # Container principal avec padding
+        main_container = ttk.Frame(self)
+        main_container.pack(fill="both", expand=True, padx=30, pady=30)
+        
+        # Header avec titre et description
+        header_frame = ttk.Frame(main_container)
+        header_frame.pack(fill='x', pady=(0, 30))
+        
+        # Titre principal
         title_label = ttk.Label(
-            self, 
-            text="Bienvenue dans l'Application de Gestion Scolaire",
-            style='AccueilTitle.TLabel'
+            header_frame, 
+            text="Tableau de Bord",
+            style='Title.TLabel'
         )
-        title_label.pack(pady=(50, 10))
+        title_label.pack(anchor='w', pady=(0, 8))
         
         # Description
-        description = ttk.Label(
-            self,
-            text="Sélectionnez un module pour commencer",
-            style='AccueilDesc.TLabel'
+        desc_label = ttk.Label(
+            header_frame,
+            text="Gérez efficacement votre établissement scolaire"
         )
-        description.pack(pady=(0, 50))
+        desc_label.pack(anchor='w')
         
-        # Conteneur principal pour centrer la grille
-        main_container = ttk.Frame(self, style='Accueil.TFrame')
-        main_container.pack(fill="both", expand=True)
-
-        # Conteneur pour les boutons, centré
-        buttons_frame = ttk.Frame(main_container, style='Accueil.TFrame')
-        buttons_frame.pack()
+        # Grille des modules
+        modules_grid = ttk.Frame(main_container)
+        modules_grid.pack(fill='both', expand=True)
         
-        # Configuration de la grille pour les boutons
-        for i in range(4):
-            buttons_frame.columnconfigure(i, weight=1)
-        for i in range(2):
-            buttons_frame.rowconfigure(i, weight=1)
+        # Configuration de la grille responsive
+        for i in range(3):
+            modules_grid.columnconfigure(i, weight=1, uniform='col')
+        for i in range(3):
+            modules_grid.rowconfigure(i, weight=1, uniform='row')
         
-        # Données pour les boutons
-        buttons_data = [
-            ("Familles", FamilleFrame, "Gérer les informations des familles"),
-            ("Élèves", EleveFrame, "Gérer les dossiers des élèves"),
-            ("Enseignants", EnseignantFrame, "Gérer les enseignants"),
-            ("Classes", ClasseFrame, "Gérer les classes"),
-            ("Matières", MatiereFrame, "Gérer les matières enseignées"),
-            ("Notes", NoteFrame, "Gérer les notes des élèves"),
-            ("Villes", VilleFrame, "Gérer les villes"),
-            ("Bulletins", BulletinFrame, "Générer les bulletins de notes"),
+        # Données des modules avec icônes et couleurs - Utilisez des noms de classe en string
+        modules_data = [
+            ("👨‍👩‍👧‍👦", "Familles", "FamilleFrame", "Gérer les familles", "#8b5cf6"),
+            ("🏙️", "Villes", "VilleFrame", "Gérer les villes", "#06b6d4"),
+            ("👨‍🏫", "Enseignants", "EnseignantFrame", "Gérer le personnel", "#10b981"),
+            ("📚", "Classes", "ClasseFrame", "Organiser les classes", "#f59e0b"),
+            ("🎓", "Élèves", "EleveFrame", "Gérer les dossiers élèves", "#06b6d4"),
+            ("📖", "Matières", "MatiereFrame", "Gérer les matières", "#ef4444"),
+            ("📊", "Notes", "NoteFrame", "Saisir les notes", "#8b5cf6"),
+            ("📋", "Bulletins", "BulletinFrame", "Générer les bulletins", "#10b981"),
         ]
         
-        # Création des boutons dans une grille 2x4
-        for i, (text, frame_class, description) in enumerate(buttons_data):
-            row = i // 4
-            col = i % 4
+        # Création des cartes de modules
+        for i, (icon, title, frame_class_name, description, color) in enumerate(modules_data):
+            row = i // 3
+            col = i % 3
             
-            # Conteneur pour chaque carte de module
-            button_container = ttk.Frame(buttons_frame, style='ModuleCard.TFrame', padding=20)
-            button_container.grid(row=row, column=col, padx=20, pady=20, sticky="nsew")
-            button_container.columnconfigure(0, weight=1)
-
-            # Titre du module (remplace le texte du bouton)
-            title_module = ttk.Label(button_container, text=text, font=('Helvetica', 14, 'bold'), background=self.card_color, foreground=self.text_color)
-            title_module.grid(row=0, column=0, pady=(0, 10), sticky="ew")
-
-            # Description du module
-            desc_label = ttk.Label(
-                button_container,
-                text=description,
-                style='ModuleDesc.TLabel',
-                wraplength=180,
-                justify="center"
+            card = self.create_module_card(
+                modules_grid, icon, title, description, color, frame_class_name
             )
-            desc_label.grid(row=1, column=0, pady=(0, 20), sticky="ew")
+            card.grid(row=row, column=col, padx=12, pady=12, sticky='nsew')
+    
+    def create_module_card(self, parent, icon, title, description, color, frame_class_name):
+        """Crée une carte de module en utilisant les styles de l'application."""
+        card = ttk.Frame(parent, style='Card.TFrame', cursor="hand2")
+        
+        # Contenu de la carte
+        content_frame = ttk.Frame(card, style='Surface.TFrame', padding=20)
+        content_frame.pack(fill='both', expand=True)
+        
+        # Header
+        header_frame = ttk.Frame(content_frame, style='Surface.TFrame')
+        header_frame.pack(fill='x', pady=(0, 12))
+        
+        canvas = tk.Canvas(header_frame, width=40, height=40, bg=self.app.style.lookup('TFrame', 'background'), highlightthickness=0)
+        canvas.pack(side='left')
+        canvas.create_oval(2, 2, 38, 38, fill=color, outline='')
+        canvas.create_text(20, 20, text=icon, fill='white', font=('Segoe UI', 12, 'bold'))
+        
+        # Titre
+        title_label = ttk.Label(header_frame, text=title, style='Surface.TLabel', font=('Segoe UI', 14, 'bold'))
+        title_label.pack(side='left', padx=12)
+        
+        # Description
+        desc_label = ttk.Label(content_frame,
+                              text=description,
+                              style='Surface.TLabel',
+                              wraplength=220,
+                              justify='left')
+        desc_label.pack(fill='x', pady=(0, 16))
+        
+        # Bouton
+        btn = ttk.Button(content_frame,
+                        text="Accéder",
+                        command=lambda fcn=frame_class_name: self.load_frame_dynamically(fcn))
+        btn.pack(side='right')
+        
+        # Lier le clic à toute la carte
+        for widget in [card, content_frame, header_frame, canvas, title_label, desc_label]:
+            widget.bind("<Button-1>", lambda e, fcn=frame_class_name: self.load_frame_dynamically(fcn))
 
-            # Bouton "Accéder"
-            btn = ttk.Button(
-                button_container, 
-                text="Accéder",
-                command=lambda fc=frame_class: self.app.show_frame(fc),
-                style='Module.TButton',
-                padding=(10, 5)
-            )
-            btn.grid(row=2, column=0, sticky="ew")
+        return card
+    
+    def load_frame_dynamically(self, frame_class_name):
+        """Charge une frame dynamiquement pour éviter les imports circulaires"""
+        try:
+            print(f"Chargement de la frame: {frame_class_name}")
             
-    def on_button_click(self, frame_class):
-        """Gère le clic sur un bouton de navigation."""
-        self.app.show_frame(frame_class)
+            if frame_class_name == "FamilleFrame":
+                from views.famille_frame import FamilleFrame
+                self.app.show_frame(FamilleFrame)
+            elif frame_class_name == "EnseignantFrame":
+                from views.enseignant_frame import EnseignantFrame
+                self.app.show_frame(EnseignantFrame)
+            elif frame_class_name == "EleveFrame":
+                from views.eleve_frame import EleveFrame
+                self.app.show_frame(EleveFrame)
+            elif frame_class_name == "ClasseFrame":
+                from views.classe_frame import ClasseFrame
+                self.app.show_frame(ClasseFrame)
+            elif frame_class_name == "MatiereFrame":
+                from views.matiere_frame import MatiereFrame
+                self.app.show_frame(MatiereFrame)
+            elif frame_class_name == "NoteFrame":
+                from views.note_frame import NoteFrame
+                self.app.show_frame(NoteFrame)
+            elif frame_class_name == "VilleFrame":
+                from views.ville_frame import VilleFrame
+                self.app.show_frame(VilleFrame)
+            elif frame_class_name == "BulletinFrame":
+                from views.bulletin_frame import BulletinFrame
+                self.app.show_frame(BulletinFrame)
+            else:
+                print(f"Frame non reconnue: {frame_class_name}")
+                
+        except ImportError as e:
+            print(f"Erreur d'import pour {frame_class_name}: {e}")
+            # Afficher un message d'erreur à l'utilisateur
+            self.show_error_message(f"Module {frame_class_name} non disponible")
+        except Exception as e:
+            print(f"Erreur inattendue avec {frame_class_name}: {e}")
+            import traceback
+            traceback.print_exc()
+    
+    def show_error_message(self, message):
+        """Affiche un message d'erreur temporaire"""
+        error_label = ttk.Label(self, 
+                               text=message, 
+                               foreground='red',
+                               background='#f8fafc',
+                               font=('Segoe UI', 10))
+        error_label.place(relx=0.5, rely=0.9, anchor='center')
+        # Supprimer le message après 3 secondes
+        self.after(3000, error_label.destroy)

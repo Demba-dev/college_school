@@ -1,117 +1,100 @@
 import tkinter as tk
-from tkinter import ttk, PhotoImage
+from tkinter import ttk
 import os
 
-# Importez les frames nécessaires pour la navigation
 from views.accueil_frame import AccueilFrame
 from views.update_accueil_frame import UpdateAccueilFrame
 
-# Variable globale pour stocker les références d'images
 IMAGES = []
 
 def create_sidebar(parent, show_frame_callback):
-    """
-    Crée et configure la barre latérale de navigation avec un style amélioré.
-    
-    Args:
-        parent (tk.Widget): Le widget parent pour la barre latérale.
-        show_frame_callback (callable): La fonction à appeler pour changer de frame.
-    """
-    global IMAGES  # Utiliser la variable globale pour les références d'images
-    IMAGES.clear()  # Nettoyer les anciennes références
-    
-    sidebar = ttk.Frame(parent, width=200, style='Sidebar.TFrame')
-    sidebar.pack(side="left", fill="y", padx=5, pady=5)
+    """Crée une barre latérale moderne avec un style épuré."""
+    global IMAGES
+    IMAGES.clear()
 
-    # --- Section Logo et Titre ---
+    # Couleurs et polices
+    BG_COLOR = "#F5F7FA"
+    TEXT_COLOR = "#333333"
+    ACCENT_COLOR = "#011502"
+    HOVER_COLOR = "#E0E6ED"
+    FONT_NORMAL = ('Segoe UI', 11)
+    FONT_BOLD = ('Segoe UI', 12, 'bold')
+    FONT_TITLE = ('Segoe UI', 16, 'bold')
+
+    # Style pour les widgets
+    style = ttk.Style()
+    style.configure('Sidebar.TFrame', background=BG_COLOR)
+    style.configure('Sidebar.TButton',
+                    font=FONT_NORMAL,
+                    foreground=TEXT_COLOR,
+                    background=BG_COLOR,
+                    borderwidth=0,
+                    padding=(10, 8),
+                    anchor='w')
+    style.map('Sidebar.TButton',
+              background=[('active', HOVER_COLOR)],
+              foreground=[('active', ACCENT_COLOR)])
+
+    # Frame principale de la sidebar
+    sidebar = ttk.Frame(parent, width=280, style='Sidebar.TFrame')
+    sidebar.pack(side="left", fill="y")
+    sidebar.pack_propagate(False)
+
+    # Header
     header_frame = ttk.Frame(sidebar, style='Sidebar.TFrame')
-    header_frame.pack(pady=(10, 20))
+    header_frame.pack(fill='x', pady=(25, 20), padx=20)
 
-    try:
-        # Obtenir le chemin absolu du répertoire racine du projet
-        root_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        logo_path = os.path.join(root_dir, "assets", "icons", "school.png")
-        
-        # Vérifier si le fichier existe
-        if not os.path.exists(logo_path):
-            print(f"ERREUR: Le fichier {logo_path} n'existe pas!")
-        else:
-            print(f"INFO: Chargement de l'image depuis {logo_path}")
-            
-            # Chargement correct de l'image
-            logo_image = PhotoImage(file=logo_path)
-            IMAGES.append(logo_image)  # Gardez la référence originale
-            
-            # Créer une version redimensionnée
-            logo_image_small = logo_image.subsample(2, 2)
-            IMAGES.append(logo_image_small)  # Gardez aussi cette référence
-            
-            # Utiliser l'image redimensionnée pour le label
-            logo_label = ttk.Label(header_frame, image=logo_image_small, background='#334756')
-            logo_label.image = logo_image_small  # pyright: ignore[reportAttributeAccessIssue] # Garder une référence explicite
-            logo_label.pack(pady=5)
-    except Exception as e:
-        print(f"Erreur lors du chargement de l'image: {e}")
-        # Afficher plus de détails sur l'erreur
-        import traceback
-        traceback.print_exc()
+    logo_canvas = tk.Canvas(header_frame, width=40, height=40, bg=BG_COLOR, highlightthickness=0)
+    logo_canvas.pack(side='left', padx=(0, 12))
+    logo_canvas.create_oval(2, 2, 38, 38, fill=ACCENT_COLOR, outline='')
+    logo_canvas.create_text(20, 20, text="GS", fill='white', font=FONT_BOLD)
 
-    ttk.Label(header_frame, text="Gestion Scolaire",
-              font=('Helvetica', 16, 'bold'),
-              foreground='white',
-              background='#334756').pack()
+    title_label = ttk.Label(header_frame,
+                           text="Gestion Scolaire",
+                           font=FONT_TITLE,
+                           foreground=TEXT_COLOR,
+                           background=BG_COLOR)
+    title_label.pack(side='left')
 
-    # --- Séparateur ---
-    ttk.Separator(sidebar, orient='horizontal').pack(fill='x', padx=10, pady=10)
+    # Séparateur
+    ttk.Separator(sidebar, orient='horizontal').pack(fill='x', padx=20, pady=15)
 
-    # --- Section Navigation ---
+    # Navigation
     nav_frame = ttk.Frame(sidebar, style='Sidebar.TFrame')
-    nav_frame.pack(fill='x', expand=False)
+    nav_frame.pack(fill='x', padx=15)
 
-    buttons_data = [
-        ("Accueil", "assets/icons/school.png", AccueilFrame),
-        ("Mise à jour", "assets/icons/school.png", UpdateAccueilFrame),
+    nav_items = [
+        ("🏠  Accueil", AccueilFrame),
+        ("🔄  Mise à jour", UpdateAccueilFrame),
     ]
 
-    for text, icon_path, frame_class in buttons_data:
-        icon = None
-        try:
-            icon_full_path = os.path.join(root_dir, icon_path)
-            if os.path.exists(icon_full_path):
-                print(f"INFO: Chargement de l'icône depuis {icon_full_path}")
-                
-                # Chargement correct de l'icône
-                icon_original = PhotoImage(file=icon_full_path)
-                IMAGES.append(icon_original)  # Garder la référence originale
-                
-                # Créer une version redimensionnée
-                icon = icon_original.subsample(4, 4)
-                IMAGES.append(icon)  # Garder la référence redimensionnée
-            else:
-                print(f"AVERTISSEMENT: L'icône {icon_full_path} n'existe pas")
-        except tk.TclError as e:
-            print(f"Erreur de chargement de l'icône {icon_path}: {e}")
+    for text, frame_class in nav_items:
+        btn = ttk.Button(nav_frame,
+                        text=text,
+                        command=lambda fc=frame_class: show_frame_callback(fc),
+                        style='Sidebar.TButton',
+                        cursor="hand2")
+        btn.pack(fill='x', pady=3)
 
-        button_args = {
-            "text": text,
-            "command": lambda fc=frame_class: show_frame_callback(fc),
-            "style": 'Sidebar.TButton'
-        }
-        if icon:
-            button_args["image"] = icon
-            button_args["compound"] = 'left'
+    # Espace flexible
+    ttk.Frame(sidebar, style='Sidebar.TFrame').pack(fill='both', expand=True)
 
-        button = ttk.Button(nav_frame, **button_args)
-        button.image = icon  # pyright: ignore[reportAttributeAccessIssue] # Garder une référence explicite
-        button.pack(fill="x", pady=5, padx=10)
-
-    # --- Section Footer ---
+    # Footer
     footer_frame = ttk.Frame(sidebar, style='Sidebar.TFrame')
-    footer_frame.pack(side='bottom', fill='x', pady=10)
+    footer_frame.pack(fill='x', side='bottom', pady=15, padx=20)
 
-    ttk.Label(footer_frame, text="© 2024 Gestion Scolaire",
-              font=('Helvetica', 8),
-              foreground='#a0a0a0',
-              background='#334756').pack()
-    
+    version_label = ttk.Label(footer_frame,
+                             text="v2.0.0",
+                             font=('Segoe UI', 9),
+                             foreground='#6B7280',
+                             background=BG_COLOR)
+    version_label.pack(side='left')
+
+    copyright_label = ttk.Label(footer_frame,
+                               text="© 2024",
+                               font=('Segoe UI', 9),
+                               foreground='#6B7280',
+                               background=BG_COLOR)
+    copyright_label.pack(side='right')
+
     return sidebar

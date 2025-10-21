@@ -12,130 +12,180 @@ class AttributionNoteFrame(BaseFrame):
     def __init__(self, parent, app):
         self.app = app
         self.selected_matiere_id = tk.StringVar()
+        self.matieres_map = {}
+        self.eleves_map = {}
         super().__init__(parent, app)
-        # setup_ui() est déjà appelé par super().__init__()
         self.load_data()
 
     def setup_ui(self):
-        self.style = ttk.Style()
-        self.style.theme_use("default")
-
-        # Couleurs
-        self.background_color = "#F0F0F0"
-        self.card_color = "#FFFFFF"
-        self.text_color = "#333333"
-        self.primary_color = "#6c757d"
-        self.hover_color = "#5a6268"
-
-        self.style.configure('TFrame', background=self.background_color)
-        self.configure(style='TFrame')
-        
-        self.style.configure('Header.TLabel', font=('Helvetica', 18, 'bold'), background=self.background_color, foreground=self.text_color)
-        self.style.configure('Action.TButton', font=('Helvetica', 10, 'bold'), background=self.primary_color, foreground='white', borderwidth=0)
-        self.style.map('Action.TButton', background=[('active', self.hover_color)])
-        
-        self.style.configure("Custom.Treeview", background=self.card_color, fieldbackground=self.card_color, foreground=self.text_color, rowheight=25, borderwidth=0)
-        self.style.configure("Custom.Treeview.Heading", font=('Helvetica', 11, 'bold'), background=self.primary_color, foreground='white', relief="flat")
-
+        """Configure l'interface utilisateur moderne"""
+        self.configure(style='Content.TFrame')
         self.create_widgets()
 
     def create_widgets(self):
+        """Crée les widgets principaux en appelant des méthodes de construction dédiées."""
         self.columnconfigure(0, weight=1)
         self.rowconfigure(1, weight=1)
 
-        # Titre
-        title_label = ttk.Label(self, text="Attribution des Notes", style='Header.TLabel')
+        self._create_header()
+        
+        main_frame = self._create_main_frame()
+        self._create_selection_section(main_frame)
+        self._create_notes_section(main_frame)
+        self._create_form_section(main_frame)
+
+    def _create_header(self):
+        """Crée la section d'en-tête avec le titre et le sous-titre."""
+        title_label = ttk.Label(self, text="Attribution des Notes", style='Title.TLabel')
         title_label.grid(row=0, column=0, sticky="w", padx=20, pady=(20, 10))
 
-        # Frame principal
+    def _create_main_frame(self):
+        """Crée et retourne le frame principal qui contiendra les autres sections."""
         main_frame = ttk.Frame(self, padding="20")
         main_frame.grid(row=1, column=0, sticky="nsew", padx=20, pady=10)
-        main_frame.columnconfigure(1, weight=1)
+        main_frame.columnconfigure(0, weight=1)
+        main_frame.rowconfigure(1, weight=1)
+        return main_frame
 
-        # Sélection de la matière
-        ttk.Label(main_frame, text="Choisir une matière:").grid(row=0, column=0, sticky="w", pady=5)
-        self.matiere_combo = ttk.Combobox(main_frame, textvariable=self.selected_matiere_id, state="readonly", width=50)
+    def _create_selection_section(self, parent):
+        """Crée la section de sélection de la matière."""
+        ttk.Label(parent, text="Choisir une matière:", style='Form.TLabel').grid(row=0, column=0, sticky="w", pady=5)
+        self.matiere_combo = ttk.Combobox(parent, textvariable=self.selected_matiere_id, state="readonly")
         self.matiere_combo.grid(row=0, column=1, sticky="ew", pady=5)
         self.matiere_combo.bind("<<ComboboxSelected>>", self.on_matiere_selected)
+        
+        self.info_classe_label = ttk.Label(parent, text="Classe: - | Année: -", style='Form.TLabel')
+        self.info_classe_label.grid(row=1, column=0, columnspan=2, sticky="w", pady=5)
 
-        # Informations complémentaires
-        self.info_classe_label = ttk.Label(main_frame, text="Classe: - | Année: -")
-        self.info_classe_label.grid(row=1, column=1, sticky="w", pady=5)
+    def _create_notes_section(self, parent):
+        """Crée la section affichant les notes existantes dans un Treeview."""
+        notebook = ttk.Notebook(parent)
+        notebook.grid(row=2, column=0, columnspan=2, sticky="nsew", pady=10)
 
-        # Sous-formulaire pour les notes
-        notes_frame = ttk.LabelFrame(self, text="Notes", padding="10")
-        notes_frame.grid(row=2, column=0, sticky="nsew", padx=20, pady=10)
+        notes_frame = ttk.Frame(notebook, padding="10")
+        notebook.add(notes_frame, text="Notes")
         notes_frame.columnconfigure(0, weight=1)
         notes_frame.rowconfigure(0, weight=1)
 
-        self.notes_tree = ttk.Treeview(notes_frame, columns=("eleve", "note", "coefficient", "remarques"), show="headings", style="Custom.Treeview")
-        self.notes_tree.heading("eleve", text="Élève")
-        self.notes_tree.heading("note", text="Note")
-        self.notes_tree.heading("coefficient", text="Coefficient")
-        self.notes_tree.heading("remarques", text="Remarques")
+        self.notes_tree = ttk.Treeview(notes_frame, columns=("eleve", "note", "coefficient", "remarques"), show="headings", height=10)
+        
+        columns_config = [
+            ("eleve", "Élève", 200), ("note", "Note", 100),
+            ("coefficient", "Coefficient", 100), ("remarques", "Remarques", 300)
+        ]
+        
+        for col_id, heading, width in columns_config:
+            self.notes_tree.heading(col_id, text=heading, anchor=tk.W)
+            self.notes_tree.column(col_id, width=width, minwidth=width-20)
+        
+        self.notes_tree.column("note", anchor=tk.CENTER)
+        self.notes_tree.column("coefficient", anchor=tk.CENTER)
         self.notes_tree.grid(row=0, column=0, sticky="nsew")
         self.notes_tree.bind("<<TreeviewSelect>>", self.on_note_selected)
 
-        # Formulaire d'ajout/modification de note
-        add_note_frame = ttk.Frame(notes_frame, padding="10")
-        add_note_frame.grid(row=1, column=0, sticky="ew", pady=10)
+        scrollbar = ttk.Scrollbar(notes_frame, orient="vertical", command=self.notes_tree.yview)
+        scrollbar.grid(row=0, column=1, sticky="ns")
+        self.notes_tree.configure(yscrollcommand=scrollbar.set)
 
-        ttk.Label(add_note_frame, text="Élève:").grid(row=0, column=0, padx=5, pady=5)
-        self.eleve_combo = ttk.Combobox(add_note_frame, state="readonly")
-        self.eleve_combo.grid(row=0, column=1, padx=5, pady=5)
+    def _create_form_section(self, parent):
+        """Crée la section du formulaire pour ajouter ou modifier une note."""
+        form_frame = ttk.Frame(parent, padding="20")
+        form_frame.grid(row=3, column=0, columnspan=2, sticky="ew", pady=10)
+        form_frame.columnconfigure(1, weight=1)
 
-        ttk.Label(add_note_frame, text="Note:").grid(row=0, column=2, padx=5, pady=5)
-        self.note_entry = ttk.Entry(add_note_frame, width=10)
-        self.note_entry.grid(row=0, column=3, padx=5, pady=5)
+        # Élève
+        ttk.Label(form_frame, text="Élève:", style='Form.TLabel').grid(row=0, column=0, sticky="w", pady=5)
+        self.eleve_combo = ttk.Combobox(form_frame, state="readonly")
+        self.eleve_combo.grid(row=0, column=1, sticky="ew", pady=5)
 
-        ttk.Label(add_note_frame, text="Coeff:").grid(row=0, column=4, padx=5, pady=5)
-        self.coeff_entry = ttk.Entry(add_note_frame, width=5)
-        self.coeff_entry.grid(row=0, column=5, padx=5, pady=5)
+        # Note
+        ttk.Label(form_frame, text="Note:", style='Form.TLabel').grid(row=1, column=0, sticky="w", pady=5)
+        self.note_entry = ttk.Entry(form_frame)
+        self.note_entry.grid(row=1, column=1, sticky="ew", pady=5)
+
+        # Coefficient
+        ttk.Label(form_frame, text="Coefficient:", style='Form.TLabel').grid(row=2, column=0, sticky="w", pady=5)
+        self.coeff_entry = ttk.Entry(form_frame)
+        self.coeff_entry.grid(row=2, column=1, sticky="ew", pady=5)
         self.coeff_entry.insert(0, "1")
 
-        ttk.Label(add_note_frame, text="Remarques:").grid(row=1, column=0, padx=5, pady=5)
-        self.remarques_entry = ttk.Entry(add_note_frame)
-        self.remarques_entry.grid(row=1, column=1, columnspan=5, sticky="ew", padx=5, pady=5)
+        # Remarques
+        ttk.Label(form_frame, text="Remarques:", style='Form.TLabel').grid(row=3, column=0, sticky="w", pady=5)
+        self.remarques_entry = ttk.Entry(form_frame)
+        self.remarques_entry.grid(row=3, column=1, sticky="ew", pady=5)
 
-        ttk.Button(add_note_frame, text="Ajouter/Modifier Note", command=self.add_or_update_note, style='Action.TButton').grid(row=2, column=1, columnspan=2, pady=10)
-        ttk.Button(add_note_frame, text="Supprimer Note", command=self.delete_note, style='Action.TButton').grid(row=2, column=3, columnspan=2, pady=10)
+        self._create_form_buttons(form_frame)
+
+    def _create_form_buttons(self, parent):
+        """Crée les boutons d'action pour le formulaire."""
+        button_frame = ttk.Frame(parent)
+        button_frame.grid(row=4, column=1, sticky="e", pady=10)
+
+        save_btn = ttk.Button(button_frame, text="Enregistrer", command=self.add_or_update_note)
+        save_btn.pack(side="left", padx=5)
+
+        delete_btn = ttk.Button(button_frame, text="Supprimer", command=self.delete_note)
+        delete_btn.pack(side="left", padx=5)
+
+        clear_btn = ttk.Button(button_frame, text="Effacer", command=self.clear_form)
+        clear_btn.pack(side="left", padx=5)
 
     def load_data(self):
+        """Charge les données initiales"""
         matieres = Matiere.get_all_with_details()
         self.matiere_combo['values'] = [f"{m['discipline']} - {m['nom_classe']} ({m['prenom_enseignant']} {m['nom_enseignant']})" for m in matieres]
         self.matieres_map = {f"{m['discipline']} - {m['nom_classe']} ({m['prenom_enseignant']} {m['nom_enseignant']})": m['numero_matiere'] for m in matieres}
 
     def on_matiere_selected(self, event):
+        """Gère la sélection d'une matière"""
         selected_name = self.matiere_combo.get()
         matiere_id = self.matieres_map.get(selected_name)
+        
         if matiere_id:
             matiere = Matiere.get_by_id(matiere_id)
             if matiere:
                 classe = Classe.get_by_id(matiere.numero_classe)
                 if classe:
-                    self.info_classe_label.config(text=f"Classe: {classe.nom_classe} | Année: {classe.annee_scolaire}")
+                    self.info_classe_label.config(text=f"📚 Classe: {classe.nom_classe} | 📅 Année: {classe.annee_scolaire}")
                     self.load_notes(matiere_id)
                     self.load_eleves_for_combo(classe.numero_classe)
                 else:
-                    self.info_classe_label.config(text="Classe: - | Année: -")
+                    self.info_classe_label.config(text="📚 Classe: - | 📅 Année: -")
                     self.clear_notes_and_eleves()
 
     def load_notes(self, matiere_id):
+        """Charge les notes pour la matière sélectionnée"""
         for item in self.notes_tree.get_children():
             self.notes_tree.delete(item)
         
         notes = Note.get_notes_by_matiere(matiere_id)
-        for note in notes:
+        
+        self.notes_tree.tag_configure("even", background="#f8fafc")
+        self.notes_tree.tag_configure("odd", background="#ffffff")
+        
+        for i, note in enumerate(notes):
             eleve = Eleve.get_by_id(note.numero_eleve)
             eleve_nom = f"{eleve.prenom_eleve} {eleve.nom_eleve}" if eleve else "N/A"
-            self.notes_tree.insert("", "end", iid=note.numero_note, values=(eleve_nom, note.note_valeur, note.coefficient, note.remarques_note))
+            tag = "even" if i % 2 == 0 else "odd"
+            
+            self.notes_tree.insert("", "end", iid=note.numero_note, values=(eleve_nom, note.note_valeur, note.coefficient, note.remarques_note or "-"), tags=(tag,))
 
     def load_eleves_for_combo(self, classe_id):
-        eleves = ClasseEleve.get_eleves_by_classe(classe_id)
+        """Charge les élèves dans la combobox en filtrant par l'année scolaire de la classe."""
+        classe = Classe.get_by_id(classe_id)
+        if not classe:
+            self.eleve_combo['values'] = []
+            self.eleve_combo.set('')
+            return
+
+        eleves = ClasseEleve.get_eleves_by_classe(classe_id, annee_scolaire=classe.annee_scolaire)
+        
         self.eleve_combo['values'] = [f"{e.prenom_eleve} {e.nom_eleve}" for e in eleves]
         self.eleves_map = {f"{e.prenom_eleve} {e.nom_eleve}": e.numero_eleve for e in eleves}
+        self.eleve_combo.set('') # Réinitialiser la sélection
 
     def on_note_selected(self, event):
+        """Remplit le formulaire avec la note sélectionnée"""
         selected_item = self.notes_tree.focus()
         if not selected_item:
             return
@@ -154,6 +204,7 @@ class AttributionNoteFrame(BaseFrame):
             self.remarques_entry.insert(0, note.remarques_note or "")
 
     def add_or_update_note(self):
+        """Ajoute ou modifie une note"""
         selected_matiere_name = self.matiere_combo.get()
         if not selected_matiere_name:
             messagebox.showwarning("Sélection requise", "Veuillez sélectionner une matière.")
@@ -166,9 +217,16 @@ class AttributionNoteFrame(BaseFrame):
 
         try:
             note_valeur = float(self.note_entry.get())
+            if not (0 <= note_valeur <= 20):
+                messagebox.showerror("Erreur de saisie", "La note doit être comprise entre 0 et 20.")
+                messagebox.showerror("Erreur de saisie", "La note doit être comprise entre 0 et 20.")
+                return
             coefficient = int(self.coeff_entry.get())
+            if coefficient <= 0:
+                messagebox.showerror("Erreur de saisie", "Le coefficient doit être un nombre positif.")
+                return
         except ValueError:
-            messagebox.showerror("Erreur de saisie", "La note et le coefficient doivent être des nombres.")
+            messagebox.showerror("Erreur de saisie", "La note et le coefficient doivent être des nombres valides.")
             return
 
         remarques = self.remarques_entry.get()
@@ -176,8 +234,8 @@ class AttributionNoteFrame(BaseFrame):
         eleve_id = self.eleves_map[selected_eleve_name]
 
         selected_note_id = self.notes_tree.focus()
-        note_to_save = None
-        if selected_note_id: # Mise à jour
+        
+        if selected_note_id:  # Mise à jour
             note_to_save = Note.get_by_id(selected_note_id)
             if note_to_save:
                 note_to_save.numero_eleve = eleve_id
@@ -185,7 +243,7 @@ class AttributionNoteFrame(BaseFrame):
                 note_to_save.note_valeur = note_valeur
                 note_to_save.coefficient = coefficient
                 note_to_save.remarques_note = remarques
-        else: # Ajout
+        else:  # Ajout
             note_to_save = Note(numero_eleve=eleve_id, numero_matiere=matiere_id, note_valeur=note_valeur, coefficient=coefficient, remarques_note=remarques)
 
         if note_to_save and note_to_save.save():
@@ -196,6 +254,7 @@ class AttributionNoteFrame(BaseFrame):
             messagebox.showerror("Erreur", "Échec de l'enregistrement de la note.")
 
     def delete_note(self):
+        """Supprime la note sélectionnée"""
         selected_item = self.notes_tree.focus()
         if not selected_item:
             messagebox.showwarning("Sélection requise", "Veuillez sélectionner une note à supprimer.")
@@ -211,14 +270,17 @@ class AttributionNoteFrame(BaseFrame):
                 messagebox.showerror("Erreur", "Échec de la suppression de la note.")
 
     def clear_form(self):
+        """Réinitialise le formulaire"""
         self.eleve_combo.set('')
         self.note_entry.delete(0, tk.END)
         self.coeff_entry.delete(0, tk.END)
         self.coeff_entry.insert(0, "1")
         self.remarques_entry.delete(0, tk.END)
-        self.notes_tree.selection_remove(self.notes_tree.focus())
+        if self.notes_tree.focus():
+            self.notes_tree.selection_remove(self.notes_tree.focus())
 
     def clear_notes_and_eleves(self):
+        """Efface les notes et élèves affichés"""
         for item in self.notes_tree.get_children():
             self.notes_tree.delete(item)
         self.eleve_combo['values'] = []

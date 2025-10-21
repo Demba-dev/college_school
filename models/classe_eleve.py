@@ -38,16 +38,34 @@ class ClasseEleve:
         return result['count'] == 0 # Si le count est 0, l'élément a bien été supprimé
 
     @classmethod
-    def get_eleves_by_classe(cls, numero_classe):
+    def get_eleves_by_classe(cls, numero_classe, annee_scolaire=None):
         """
         Récupère tous les élèves inscrits à une classe donnée.
+        Si annee_scolaire est fournie, filtre les élèves inscrits dans une classe de cette année.
         Retourne une liste d'objets Eleve.
         """
-        from models.eleve import Eleve # Importation locale pour éviter les dépendances circulaires
-        sql = f"SELECT e.* FROM Eleve e JOIN {cls.TABLE_NAME} ce ON e.numero_eleve = ce.numero_eleve WHERE ce.numero_classe = ?"
-        rows = db_manager.fetch_all(sql, (numero_classe,))
+        from models.eleve import Eleve
+        from models.classe import Classe
+
+        params = [numero_classe]
         
-        # Créer les objets Eleve avec les paramètres nommés explicites
+        # Requête de base pour joindre Eleve et Classe_Eleve
+        sql = f"""
+            SELECT e.* 
+            FROM Eleve e 
+            JOIN {cls.TABLE_NAME} ce ON e.numero_eleve = ce.numero_eleve
+        """
+        
+        # Si une année scolaire est spécifiée, on ajoute une jointure sur Classe
+        if annee_scolaire:
+            sql += " JOIN Classe c ON ce.numero_classe = c.numero_classe"
+            sql += " WHERE ce.numero_classe = ? AND c.annee_scolaire = ?"
+            params.append(annee_scolaire)
+        else:
+            sql += " WHERE ce.numero_classe = ?"
+
+        rows = db_manager.fetch_all(sql, tuple(params))
+        
         eleves = []
         for row in rows:
             eleve = Eleve(

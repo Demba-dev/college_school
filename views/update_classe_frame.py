@@ -16,26 +16,6 @@ class UpdateClasseFrame(BaseFrame):
         self.load_data()
 
     def setup_ui(self):
-        self.style = ttk.Style()
-        self.style.theme_use("default")
-
-        # Couleurs
-        self.background_color = "#F0F0F0"
-        self.card_color = "#FFFFFF"
-        self.text_color = "#333333"
-        self.primary_color = "#6c757d"
-        self.hover_color = "#5a6268"
-
-        self.style.configure('TFrame', background=self.background_color)
-        self.configure(style='TFrame')
-        
-        self.style.configure('Header.TLabel', font=('Helvetica', 18, 'bold'), background=self.background_color, foreground=self.text_color)
-        self.style.configure('Action.TButton', font=('Helvetica', 10, 'bold'), background=self.primary_color, foreground='white', borderwidth=0)
-        self.style.map('Action.TButton', background=[('active', self.hover_color)])
-        
-        self.style.configure("Custom.Treeview", background=self.card_color, fieldbackground=self.card_color, foreground=self.text_color, rowheight=25, borderwidth=0)
-        self.style.configure("Custom.Treeview.Heading", font=('Helvetica', 11, 'bold'), background=self.primary_color, foreground='white', relief="flat")
-
         self.create_widgets()
 
     def create_widgets(self):
@@ -43,7 +23,7 @@ class UpdateClasseFrame(BaseFrame):
         self.rowconfigure(1, weight=1)
 
         # Titre
-        title_label = ttk.Label(self, text="Mise à Jour Classe", style='Header.TLabel')
+        title_label = ttk.Label(self, text="Mise à Jour Classe", style='Title.TLabel')
         title_label.grid(row=0, column=0, sticky="w", padx=20, pady=(20, 10))
 
         # Frame principal
@@ -52,7 +32,7 @@ class UpdateClasseFrame(BaseFrame):
         main_frame.columnconfigure(1, weight=1)
 
         # Sélection de la classe
-        ttk.Label(main_frame, text="Choisir une classe:").grid(row=0, column=0, sticky="w", pady=5)
+        ttk.Label(main_frame, text="Choisir une classe:", style='Form.TLabel').grid(row=0, column=0, sticky="w", pady=5)
         self.classe_combo = ttk.Combobox(main_frame, textvariable=self.selected_classe_id, state="readonly")
         self.classe_combo.grid(row=0, column=1, sticky="ew", pady=5)
         self.classe_combo.bind("<<ComboboxSelected>>", self.on_classe_selected)
@@ -66,12 +46,12 @@ class UpdateClasseFrame(BaseFrame):
 
         self.entries = {}
         for i, (label_text, field) in enumerate(form_fields, start=1):
-            ttk.Label(main_frame, text=label_text).grid(row=i, column=0, sticky="w", pady=5)
+            ttk.Label(main_frame, text=label_text, style='Form.TLabel').grid(row=i, column=0, sticky="w", pady=5)
             self.entries[field] = ttk.Entry(main_frame)
             self.entries[field].grid(row=i, column=1, sticky="ew", pady=5)
 
         # Bouton de mise à jour
-        update_button = ttk.Button(main_frame, text="Mettre à jour", command=self.update_classe, style='Action.TButton')
+        update_button = ttk.Button(main_frame, text="Mettre à jour", command=self.update_classe)
         update_button.grid(row=len(form_fields) + 1, column=1, sticky="e", pady=20)
 
         # Sous-formulaires
@@ -83,7 +63,7 @@ class UpdateClasseFrame(BaseFrame):
         notebook.add(matieres_frame, text="Matières")
         matieres_frame.columnconfigure(0, weight=1)
         matieres_frame.rowconfigure(0, weight=1)
-        self.matieres_tree = ttk.Treeview(matieres_frame, columns=("enseignant", "discipline"), show="headings", style="Custom.Treeview")
+        self.matieres_tree = ttk.Treeview(matieres_frame, columns=("enseignant", "discipline"), show="headings")
         self.matieres_tree.heading("enseignant", text="Enseignant")
         self.matieres_tree.heading("discipline", text="Discipline")
         self.matieres_tree.grid(row=0, column=0, sticky="nsew")
@@ -93,7 +73,7 @@ class UpdateClasseFrame(BaseFrame):
         notebook.add(eleves_frame, text="Élèves")
         eleves_frame.columnconfigure(0, weight=1)
         eleves_frame.rowconfigure(0, weight=1)
-        self.eleves_tree = ttk.Treeview(eleves_frame, columns=("numero_eleve", "nom_eleve", "date_naissance"), show="headings", style="Custom.Treeview")
+        self.eleves_tree = ttk.Treeview(eleves_frame, columns=("numero_eleve", "nom_eleve", "date_naissance"), show="headings")
         self.eleves_tree.heading("numero_eleve", text="Numéro Élève")
         self.eleves_tree.heading("nom_eleve", text="Nom de l'Élève")
         self.eleves_tree.heading("date_naissance", text="Date de Naissance")
